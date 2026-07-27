@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-tag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض صفحات الهبوط | Portfolio</title>
+    
+    <!-- ربط خط Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background-color: #f4f7f6; 
+            color: #333; 
+            line-height: 1.6; 
+            scroll-behavior: smooth; 
+            transition: 0.3s;
+            overflow-x: hidden;
+        }
+        
+        /* حركات الأنيميشن الأساسية */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(39, 174, 96, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0); }
+        }
+        
+        header { 
+            background: #fff; 
+            padding: 20px 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            animation: fadeInUp 0.5s ease;
+        }
+        .logo { font-size: 26px; font-weight: 900; color: #2c3e50; text-decoration: none; }
+        .logo span { color: #3498db; }
+        
+        .header-actions { display: flex; align-items: center; gap: 15px; }
+
+        .lang-btn {
+            background: #2c3e50; color: #fff; border: none; padding: 8px 15px;
+            border-radius: 5px; cursor: pointer; font-weight: bold;
+            font-family: 'Cairo', sans-serif; transition: 0.3s;
+        }
+        .lang-btn:hover { background: #1a252f; transform: scale(1.05); }
+
+        .contact-btn { 
+            background: #27ae60; color: #fff; padding: 10px 25px; 
+            border-radius: 50px; text-decoration: none; font-weight: 700; 
+            transition: 0.3s; font-size: 14px;
+            animation: pulseGlow 2s infinite; /* حركة النبض لزر الواتساب */
+        }
+        .contact-btn:hover { background: #2ecc71; transform: translateY(-2px); }
+
+        .hero { 
+            text-align: center; padding: 120px 20px; 
+            background: linear-gradient(135deg, #2c3e50, #3498db); color: white; 
+            animation: fadeInUp 0.8s ease;
+        }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; font-weight: 900; }
+        .hero p { font-size: 1.2rem; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto; opacity: 0.9; }
+        .hero-btn { 
+            background: #fff; color: #2c3e50; padding: 15px 40px; 
+            border-radius: 50px; text-decoration: none; font-weight: 700; 
+            font-size: 1.2rem; transition: 0.3s; display: inline-block; 
+        }
+        .hero-btn:hover { background: #f1f2f6; transform: translateY(-5px) scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+        .portfolio-section { padding: 100px 5%; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 60px; color: #2c3e50; font-weight: 900; animation: fadeInUp 1s ease; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+        
+        .card { 
+            background: #fff; border-radius: 15px; overflow: hidden; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: 0.4s; 
+            border: 1px solid #f0f0f0;
+            opacity: 0; animation: fadeInUp 0.8s ease forwards;
+        }
+        /* توقيت ظهور البطاقات بالتتابع */
+        .card:nth-child(1) { animation-delay: 0.2s; }
+        .card:nth-child(2) { animation-delay: 0.4s; }
+        .card:nth-child(3) { animation-delay: 0.6s; }
+        .card:nth-child(4) { animation-delay: 0.8s; }
+        .card:nth-child(5) { animation-delay: 1.0s; }
+
+        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+        
+        .card-img-container { overflow: hidden; }
+        .card-img { width: 100%; height: 220px; object-fit: cover; display: block; transition: transform 0.5s ease; }
+        .card:hover .card-img { transform: scale(1.1); /* زوم للتصويرة فاش كتدوز عليها */ }
+        
+        .card-content { padding: 30px; text-align: center; }
+        .card-title { font-size: 1.6rem; color: #2c3e50; margin-bottom: 15px; font-weight: 700; transition: color 0.3s; }
+        .card-desc { color: #7f8c8d; font-size: 1rem; margin-bottom: 25px; }
+        .card-link { 
+            display: inline-block; padding: 10px 25px; background: #3498db; 
+            color: white; text-decoration: none; border-radius: 50px; 
+            font-weight: 700; transition: 0.3s; 
+        }
+        .card-link:hover { background: #2980b9; transform: scale(1.05); }
+
+        /* التصميم الخاص للعمل الخامس (ألوان داكنة ونيون) */
+        .card-dark { 
+            background: #1a1a1a; border: 1px solid #333; 
+            box-shadow: 0 10px 30px rgba(255, 60, 60, 0.1);
+        }
+        .card-dark .card-title { color: #fff; }
+        .card-dark .card-desc { color: #aaa; }
+        .card-dark .card-link { 
+            background: #ff3b30; color: #fff; box-shadow: 0 4px 15px rgba(255, 59, 48, 0.4);
+        }
+        .card-dark .card-link:hover { background: #ff1a1a; box-shadow: 0 6px 20px rgba(255, 59, 48, 0.6); }
+        .card-dark:hover { box-shadow: 0 15px 40px rgba(255, 60, 60, 0.2); }
+
+        footer { text-align: center; padding: 30px; background: #2c3e50; color: #ecf0f1; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            header { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo" id="logoText">معرض <span>أعمالي</span></a>
+        
+        <div class="header-actions">
+            <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">FR</button>
+            <a href="https://wa.me/212665335463" target="_blank" class="contact-btn" id="contactText">تواصل معي على واتساب</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1 id="heroTitle">خبير صناعة صفحات الهبوط</h1>
+        <p id="heroDesc">أصمم وأطور صفحات هبوط (Landing Pages) سريعة، متجاوبة مع جميع الأجهزة، ومبنية خصيصاً لرفع نسبة المبيعات في المتاجر الإلكترونية لعملائي.</p>
+        <a href="#portfolio" class="hero-btn" id="heroBtn">تصفح أعمالي السابقة</a>
+    </section>
+
+    <section id="portfolio" class="portfolio-section">
+        <h2 class="section-title" id="sectionTitle">نماذج من أعمالي</h2>
+        
+        <div class="grid">
+            <!-- 1. الساعة -->
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Watch" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title" id="card1Title">الساعة الذكية Ultra</h3>
+                    <p class="card-desc" id="card1Desc">تصميم عصري يبرز مميزات المنتج التقني مع أزرار شراء واضحة لزيادة المبيعات.</p>
+                    <a href="./smartwatch/" class="card-link" id="card1Btn">معاينة الصفحة</a>
+                </div>
+            </div>
+
+            <!-- 2. التجميل -->
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Beauty" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title" id="card2Title">مجموعة العناية بالبشرة</h3>
+                    <p class="card-desc" id="card2Desc">واجهة أنيقة وناعمة تناسب منتجات التجميل، مع تركيز على آراء العملاء والثقة.</p>
+                    <a href="./beauty-product/" class="card-link" id="card2Btn">معاينة الصفحة</a>
+                </div>
+            </div>
+
+            <!-- 3. المطبخ -->
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1585238342024-78d387f4a707?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Kitchen" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title" id="card3Title">أداة المطبخ الذكية</h3>
+                    <p class="card-desc" id="card3Desc">صفحة هبوط تركز على حل المشاكل اليومية مع عرض مبسط لطريقة الاستخدام.</p>
+                    <a href="./kitchen-gadget/" class="card-link" id="card3Btn">معاينة الصفحة</a>
+                </div>
+            </div>
+
+            <!-- 4. السماعات -->
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Earbuds" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title" id="card4Title">سماعات لاسلكية Pro</h3>
+                    <p class="card-desc" id="card4Desc">صوت نقي وتصميم مريح يناسب الاستخدام اليومي والرياضي، صفحة مصممة لرفع التحويل.</p>
+                    <a href="./earbuds/" class="card-link" id="card4Btn">معاينة الصفحة</a>
+                </div>
+            </div>
+
+            <!-- 5. العمل المغاير (الحذاء الرياضي - وضع داكن) -->
+            <div class="card card-dark">
+                <div class="card-img-container">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Sneakers" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title" id="card5Title">حذاء رياضي X-Pro</h3>
+                    <p class="card-desc" id="card5Desc">تصميم داكن (Dark Mode) بألوان نيون جذابة يستهدف فئة الشباب، مع تأثيرات بصرية قوية.</p>
+                    <a href="./sneakers/" class="card-link" id="card5Btn">معاينة الصفحة</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p id="footerText">&copy; 2026 جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- سكريبت تبديل اللغة -->
+    <script>
+        const translations = {
+            ar: {
+                logo: "معرض <span>أعمالي</span>",
+                contact: "تواصل معي على واتساب",
+                heroTitle: "خبير صناعة صفحات الهبوط",
+                heroDesc: "أصمم وأطور صفحات هبوط (Landing Pages) سريعة، متجاوبة مع جميع الأجهزة، ومبنية خصيصاً لرفع نسبة المبيعات في المتاجر الإلكترونية لعملائي.",
+                heroBtn: "تصفح أعمالي السابقة",
+                sectionTitle: "نماذج من أعمالي",
+                card1Title: "الساعة الذكية Ultra",
+                card1Desc: "تصميم عصري يبرز مميزات المنتج التقني مع أزرار شراء واضحة لزيادة المبيعات.",
+                card1Btn: "معاينة الصفحة",
+                card2Title: "مجموعة العناية بالبشرة",
+                card2Desc: "واجهة أنيقة وناعمة تناسب منتجات التجميل، مع تركيز على آراء العملاء والثقة.",
+                card2Btn: "معاينة الصفحة",
+                card3Title: "أداة المطبخ الذكية",
+                card3Desc: "صفحة هبوط تركز على حل المشاكل اليومية مع عرض مبسط لطريقة الاستخدام.",
+                card3Btn: "معاينة الصفحة",
+                card4Title: "سماعات لاسلكية Pro",
+                card4Desc: "صوت نقي وتصميم مريح يناسب الاستخدام اليومي والرياضي، صفحة مصممة لرفع التحويل.",
+                card4Btn: "معاينة الصفحة",
+                card5Title: "حذاء رياضي X-Pro",
+                card5Desc: "تصميم داكن (Dark Mode) بألوان نيون جذابة يستهدف فئة الشباب، مع تأثيرات بصرية قوية.",
+                card5Btn: "معاينة الصفحة",
+                footerText: "&copy; 2026 جميع الحقوق محفوظة."
+            },
+            fr: {
+                logo: "Mon <span>Portfolio</span>",
+                contact: "Contact WhatsApp",
+                heroTitle: "Expert en Landing Pages",
+                heroDesc: "Je conçois et développe des pages de destination rapides, réactives et optimisées pour augmenter le taux de conversion de vos boutiques e-commerce.",
+                heroBtn: "Voir mes projets",
+                sectionTitle: "Mes Réalisations",
+                card1Title: "Montre Connectée Ultra",
+                card1Desc: "Un design moderne mettant en valeur le produit technique avec des boutons d'achat clairs.",
+                card1Btn: "Voir la page",
+                card2Title: "Gamme de Soins",
+                card2Desc: "Une interface élégante adaptée aux produits de beauté, axée sur la confiance et les avis clients.",
+                card2Btn: "Voir la page",
+                card3Title: "Ustensile de Cuisine",
+                card3Desc: "Une page axée sur la résolution des problèmes quotidiens avec une démonstration simple.",
+                card3Btn: "Voir la page",
+                card4Title: "Écouteurs sans fil Pro",
+                card4Desc: "Son pur et design ergonomique, parfaits pour le quotidien et le sport.",
+                card4Btn: "Voir la page",
+                card5Title: "Sneakers X-Pro",
+                card5Desc: "Design sombre (Dark Mode) avec des couleurs fluo attirantes, ciblant les jeunes, avec des effets visuels forts.",
+                card5Btn: "Voir la page",
+                footerText: "&copy; 2026 Tous droits réservés."
+            }
+        };
+
+        let currentLang = 'ar';
+
+        function toggleLanguage() {
+            const htmlTag = document.getElementById('html-tag');
+            const langBtn = document.getElementById('langToggle');
+
+            if (currentLang === 'ar') {
+                currentLang = 'fr';
+                htmlTag.setAttribute('lang', 'fr');
+                htmlTag.setAttribute('dir', 'ltr');
+                langBtn.innerText = 'AR';
+            } else {
+                currentLang = 'ar';
+                htmlTag.setAttribute('lang', 'ar');
+                htmlTag.setAttribute('dir', 'rtl');
+                langBtn.innerText = 'FR';
+            }
+
+            document.getElementById('logoText').innerHTML = translations[currentLang].logo;
+            document.getElementById('contactText').innerText = translations[currentLang].contact;
+            document.getElementById('heroTitle').innerText = translations[currentLang].heroTitle;
+            document.getElementById('heroDesc').innerText = translations[currentLang].heroDesc;
+            document.getElementById('heroBtn').innerText = translations[currentLang].heroBtn;
+            document.getElementById('sectionTitle').innerText = translations[currentLang].sectionTitle;
+            
+            document.getElementById('card1Title').innerText = translations[currentLang].card1Title;
+            document.getElementById('card1Desc').innerText = translations[currentLang].card1Desc;
+            document.getElementById('card1Btn').innerText = translations[currentLang].card1Btn;
+            
+            document.getElementById('card2Title').innerText = translations[currentLang].card2Title;
+            document.getElementById('card2Desc').innerText = translations[currentLang].card2Desc;
+            document.getElementById('card2Btn').innerText = translations[currentLang].card2Btn;
+            
+            document.getElementById('card3Title').innerText = translations[currentLang].card3Title;
+            document.getElementById('card3Desc').innerText = translations[currentLang].card3Desc;
+            document.getElementById('card3Btn').innerText = translations[currentLang].card3Btn;
+
+            document.getElementById('card4Title').innerText = translations[currentLang].card4Title;
+            document.getElementById('card4Desc').innerText = translations[currentLang].card4Desc;
+            document.getElementById('card4Btn').innerText = translations[currentLang].card4Btn;
+
+            document.getElementById('card5Title').innerText = translations[currentLang].card5Title;
+            document.getElementById('card5Desc').innerText = translations[currentLang].card5Desc;
+            document.getElementById('card5Btn').innerText = translations[currentLang].card5Btn;
+            
+            document.getElementById('footerText').innerHTML = translations[currentLang].footerText;
+        }
+    </script>
+</body>
+</html>

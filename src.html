@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البروجيكتور الذكي - سينما في بيتك</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background-color: #050505; color: #f0f0f0; line-height: 1.6; overflow-x: hidden; padding-bottom: 70px; }
+        
+        /* شريط الإعلانات */
+        .top-banner {
+            background: linear-gradient(90deg, #7c3aed, #4f46e5);
+            color: #fff;
+            text-align: center;
+            padding: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* القسم الرئيسي (Hero) */
+        .hero {
+            position: relative;
+            padding: 60px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            min-height: 80vh;
+            background: radial-gradient(circle at top right, #1f103d, #050505 60%);
+        }
+        .hero-content {
+            flex: 1;
+            z-index: 2;
+        }
+        .tagline {
+            color: #a78bfa;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 900;
+            color: #fff;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+        
+        .price-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+        .price-box .old { text-decoration: line-through; color: #777; font-size: 1.2rem; display: block; }
+        .price-box .new { font-size: 2.5rem; color: #10b981; font-weight: 900; }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(90deg, #10b981, #059669);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+            transition: 0.3s;
+        }
+        .btn-primary:hover { transform: translateY(-5px); box-shadow: 0 15px 25px rgba(16, 185, 129, 0.5); }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        .hero-image img {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(124, 58, 237, 0.4);
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* تأثير الضوء وراء الصورة */
+        .glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: #7c3aed;
+            filter: blur(100px);
+            opacity: 0.5;
+            z-index: 1;
+        }
+
+        /* المميزات (Features Grid) */
+        .features {
+            padding: 80px 5%;
+            background: #0a0a0a;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .feature-card {
+            background: #111;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #222;
+            transition: 0.3s;
+        }
+        .feature-card:hover { border-color: #7c3aed; transform: translateY(-10px); }
+        .feature-card h3 { font-size: 1.5rem; margin: 15px 0; color: #fff; }
+        .feature-card p { color: #888; font-size: 1rem; }
+        .icon-emoji { font-size: 3rem; }
+
+        /* نموذج الطلب المدمج */
+        .order-section {
+            padding: 80px 5%;
+            text-align: center;
+            background: #050505;
+        }
+        .order-section h2 { font-size: 2.5rem; margin-bottom: 20px; color: #fff; }
+        .form-box {
+            max-width: 450px;
+            margin: 0 auto;
+            background: #111;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #333;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+        }
+        .input-group { margin-bottom: 20px; text-align: right; }
+        .input-group label { display: block; margin-bottom: 8px; color: #aaa; }
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            background: #050505;
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .input-group input:focus { border-color: #7c3aed; outline: none; }
+        
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(90deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 18px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .submit-btn:hover { background: #047857; }
+
+        /* زر الشراء العائم للموبايل */
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #111;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none; /* كيخفى فالحاسوب */
+        }
+        .sticky-cta a {
+            display: block;
+            background: #10b981;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        /* تعديلات الموبايل */
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 40px; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content p { margin: 0 auto 30px; }
+            .sticky-cta { display: block; } /* كيبان فالموبايل */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-banner">
+        🎬 حوّل غرفتك إلى قاعة سينما حقيقية - الكمية محدودة جداً!
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="tagline">جهاز العرض الذكي 1080p</span>
+            <h1>شاشة عملاقة في أي مكان</h1>
+            <p>لا حاجة لتلفاز ذكي بعد اليوم. اربط البروجيكتور بهاتفك عبر الـ Wi-Fi واستمتع بمشاهدة أفلامك ومبارياتك المفضلة بشاشة تصل إلى 120 بوصة.</p>
+            
+            <div class="price-box">
+                <span class="old">الثمن الأصلي: 899 درهم</span>
+                <span class="new">فقط 499 درهم!</span>
+            </div>
+            
+            <br>
+            <a href="#order" class="btn-primary">اطلب الآن (الدفع عند الاستلام)</a>
+        </div>
+        
+        <div class="hero-image">
+            <div class="glow"></div>
+            <!-- صورة بروجيكتور من الأنترنيت -->
+            <img src="https://images.unsplash.com/photo-1574367557345-568ebbc75e53?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="البروجيكتور الذكي">
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <div class="icon-emoji">📱</div>
+            <h3>ربط لاسلكي</h3>
+            <p>يتصل مباشرة بهاتفك (Android/iOS) بدون كابلات معقدة.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon-emoji">🔊</div>
+            <h3>مكبر صوت مدمج</h3>
+            <p>صوت نقي وقوي مدمج في الجهاز، مع إمكانية ربط مكبرات خارجية.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon-emoji">🎒</div>
+            <h3>حجم صغير وعملي</h3>
+            <p>تقدر تديه معاك للسفر، التخييم، أو لدار صاحبك بكل سهولة.</p>
+        </div>
+    </section>
+
+    <section id="order" class="order-section">
+        <h2>املأ الاستمارة للطلب</h2>
+        <p style="color: #888; margin-bottom: 30px;">التوصيل مجاني والدفع حتى تتوصل بالمنتج ديالك</p>
+        
+        <div class="form-box">
+            <form onsubmit="event.preventDefault(); alert('تم إرسال الطلب بنجاح! شكراً لك.');">
+                <div class="input-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" placeholder="أدخل اسمك..." required>
+                </div>
+                <div class="input-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" placeholder="06XXXXXXXX" required>
+                </div>
+                <div class="input-group">
+                    <label>المدينة</label>
+                    <input type="text" placeholder="مدينتك..." required>
+                </div>
+                <button type="submit" class="submit-btn">تأكيد الطلب</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- الزر العائم الخاص بالهواتف -->
+    <div class="sticky-cta">
+        <a href="#order">اضغط هنا لطلب المنتج الآن</a>
+    </div>
+
+</body>
+</html>

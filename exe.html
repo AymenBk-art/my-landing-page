@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسدس التدليك الاحترافي - عرض محدود</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background-color: #f8f9fa; color: #333; line-height: 1.6; }
+        
+        /* شريط الثقة العرضي */
+        .trust-bar {
+            background: #0056b3;
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* القسم الرئيسي */
+        .hero {
+            background: #fff;
+            padding: 40px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .hero-img {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        .hero-img img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        .tag {
+            background: #e7f1ff;
+            color: #0056b3;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            color: #1a1a1a;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        
+        /* العداد التنازلي */
+        .urgency-box {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .urgency-box h4 { color: #856404; margin-bottom: 10px; }
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #dc3545;
+        }
+        .time-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .time-label {
+            font-size: 12px;
+            color: #856404;
+        }
+
+        .price-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .new-price { font-size: 2.5rem; font-weight: 900; color: #dc3545; }
+        .old-price { font-size: 1.5rem; color: #999; text-decoration: line-through; }
+
+        .btn-order {
+            display: block;
+            width: 100%;
+            background: #28a745;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            border-radius: 8px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+            transition: 0.3s;
+            animation: bounce 2s infinite;
+        }
+        .btn-order:hover { background: #218838; transform: translateY(-3px); }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* آراء الزبناء (Social Proof) */
+        .reviews {
+            padding: 60px 5%;
+            background: #fff;
+            text-align: center;
+        }
+        .reviews h2 { margin-bottom: 40px; font-size: 2rem; color: #1a1a1a; }
+        .review-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .review-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            text-align: right;
+            border: 1px solid #eee;
+        }
+        .stars { color: #ffc107; font-size: 1.2rem; margin-bottom: 10px; }
+        .reviewer-name { font-weight: bold; color: #0056b3; margin-top: 15px; }
+
+        /* نموذج الطلب */
+        .form-section {
+            padding: 60px 5%;
+            background: #e9ecef;
+            display: flex;
+            justify-content: center;
+        }
+        .form-container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .form-container h2 { text-align: center; margin-bottom: 20px; }
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: bold; }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        .input-group input:focus { border-color: #0056b3; outline: none; }
+        .submit-btn {
+            width: 100%;
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .submit-btn:hover { background: #c82333; }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="trust-bar">
+        🚚 التوصيل مجاني لجميع المدن | ضمان استرجاع الأموال لمدة 14 يوم 🛡️
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="tag">الأكثر مبيعاً هذا الأسبوع</span>
+            <h1>تخلص من آلام العضلات مع مسدس التدليك Pro</h1>
+            <p>الجهاز الذي يعتمد عليه الرياضيون وأخصائيو العلاج الطبيعي. يمنحك تدليكاً عميقاً يزيل التوتر العضلي وينشط الدورة الدموية في دقائق.</p>
+            
+            <div class="urgency-box">
+                <h4>⚠️ ينتهي العرض التخفيضي بعد:</h4>
+                <div class="timer">
+                    <div class="time-block">
+                        <span id="hours">02</span>
+                        <span class="time-label">ساعة</span>
+                    </div>
+                    <span>:</span>
+                    <div class="time-block">
+                        <span id="minutes">45</span>
+                        <span class="time-label">دقيقة</span>
+                    </div>
+                    <span>:</span>
+                    <div class="time-block">
+                        <span id="seconds">30</span>
+                        <span class="time-label">ثانية</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="price-section">
+                <span class="new-price">349 درهم</span>
+                <span class="old-price">700 درهم</span>
+            </div>
+
+            <a href="#order" class="btn-order">اضغط هنا للطلب الآن 👈</a>
+        </div>
+        
+        <div class="hero-img">
+            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="مسدس التدليك">
+        </div>
+    </section>
+
+    <section class="reviews">
+        <h2>آراء زبنائنا الكرام</h2>
+        <div class="review-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"بصراحة جهاز رائع، كنعاني من ألم الظهر بسبب الخدمة فالمكتب وهاد المساج هناني. التوصيل كان سريع."</p>
+                <div class="reviewer-name">- يوسف من الدار البيضاء</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"استعملتو مورا لاصال، كيرخي العضلات مزيان ومابقيتش كنحس بالعياء. الجودة ديالو ممتازة مقابل الثمن."</p>
+                <div class="reviewer-name">- أنس من طنجة</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="order" class="form-section">
+        <div class="form-container">
+            <h2>أدخل معلوماتك للطلب</h2>
+            <form onsubmit="event.preventDefault(); alert('تم تسجيل طلبك بنجاح!');">
+                <div class="input-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" placeholder="اكتب اسمك هنا" required>
+                </div>
+                <div class="input-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" placeholder="06XXXXXXXX" required>
+                </div>
+                <div class="input-group">
+                    <label>العنوان والمدينة</label>
+                    <input type="text" placeholder="أين تريد استلام الطلب؟" required>
+                </div>
+                <button type="submit" class="submit-btn">تأكيد الطلب والدفع عند الاستلام</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- سكريبت العداد التنازلي الوهمي -->
+    <script>
+        let time = 2 * 3600 + 45 * 60 + 30; // 2 ساعات و 45 دقيقة
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+
+        setInterval(() => {
+            if(time > 0) {
+                time--;
+                let h = Math.floor(time / 3600);
+                let m = Math.floor((time % 3600) / 60);
+                let s = time % 60;
+                
+                hoursEl.innerText = h < 10 ? '0' + h : h;
+                minutesEl.innerText = m < 10 ? '0' + m : m;
+                secondsEl.innerText = s < 10 ? '0' + s : s;
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
